@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# runtime state and output, may hold session cookies or customer data
+demo/state.json
+agents/state.json
+demo/outreach.log
+agents/invoices/

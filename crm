@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs the Aun Brew Twenty stack with secrets pulled from `pass` (aunbrew-crm/*).
+# Usage: ./crm up | down | logs | ps | backup
+set -euo pipefail
+cd "$(dirname "$0")"
+
+export SERVER_URL=http://localhost:3000
+# Pinned by digest: `latest` changed the schema once already. Bump deliberately, after a ./crm backup.
+export TAG=latest@sha256:b31a8ac3a15595c615ba304750915e8750f1566abd13e7361c5e6fa2066ba170
+export STORAGE_TYPE=local
+export APP_SECRET="$(pass show aunbrew-crm/app-secret)"
+export ENCRYPTION_KEY="$(pass show aunbrew-crm/encryption-key)"
+export PG_DATABASE_PASSWORD="$(pass show aunbrew-crm/pg-password)"
+
+case "${1:-}" in
+  up)     docker compose up -d ;;
+  down)   docker compose down ;;
+  logs)   docker compose logs -f --tail=100 "${@:2}" ;;
+  ps)     docker compose ps ;;
+  backup)
+    mkdir -p ~/Backups/aunbrew-crm
+    out=~/Backups/aunbrew-crm/twenty-$(date +%Y-%m-%d-%H%M).sql.gz
+    docker compose exec -T db pg_dump -U postgres default | gzip > "$out"
+    echo "$out" ;;
+  *) echo "usage: $0 up|down|logs|ps|backup" >&2; exit 2 ;;
+esac
