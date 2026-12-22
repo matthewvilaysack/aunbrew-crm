@@ -35,20 +35,13 @@ const ask = anthropicKey
   : undefined
 if (!ask) console.error("no Anthropic key: /ask is off. Store one with `pass insert aunbrew-crm/anthropic-api-key` and restart.")
 
-const desktopOrigins = new Set(["tauri://localhost", "http://tauri.localhost"])
-const cors = (req: Request) => {
-  const origin = req.headers.get("origin") ?? ""
-  return desktopOrigins.has(origin) ? { "access-control-allow-origin": origin, "access-control-allow-headers": "content-type", vary: "origin" } : {}
-}
-
 async function askRoute(req: Request) {
-  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) })
-  if (!ask) return Response.json({ error: "no Anthropic key: store one with `pass insert aunbrew-crm/anthropic-api-key` and restart the agents service" }, { status: 503, headers: cors(req) })
+  if (!ask) return Response.json({ error: "no Anthropic key: store one with `pass insert aunbrew-crm/anthropic-api-key` and restart the agents service" }, { status: 503 })
   try {
     const { question, web } = await req.json()
-    return Response.json(await ask(String(question ?? ""), web === true), { headers: cors(req) })
+    return Response.json(await ask(String(question ?? ""), web === true))
   } catch (e) {
-    return Response.json({ error: (e as Error).message }, { status: 400, headers: cors(req) })
+    return Response.json({ error: (e as Error).message }, { status: 400 })
   }
 }
 
