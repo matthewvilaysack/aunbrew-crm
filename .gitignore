@@ -9,3 +9,7 @@ demo/state.json
 agents/state.json
 demo/outreach.log
 agents/invoices/
+
+# build output
+desktop/src-tauri/target/
+desktop/src-tauri/gen/

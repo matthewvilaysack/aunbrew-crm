@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask your network</title>
+<style>
+  :root { --ink: #2b1d16; --muted: #7a6a5e; --line: #e7ddd0; --paper: #fbf7f1; --accent: #8a4b2a; --warn: #9a3412; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; color: var(--ink); background: var(--paper); border-left: 1px solid var(--line); }
+  header { padding: 16px 18px 8px; }
+  h1 { margin: 0; font-size: 15px; font-weight: 650; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+  #log { flex: 1; overflow-y: auto; padding: 8px 18px; }
+  .q { margin: 14px 0 6px; font-weight: 600; }
+  .a { white-space: pre-wrap; }
+  .people { list-style: none; padding: 0; margin: 10px 0 4px; }
+  .people li { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
+  .people button { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; }
+  .people button:hover { text-decoration: underline; }
+  .tag { font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .why { color: var(--ink); font-size: 13px; margin-top: 2px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .warn { color: var(--warn); }
+  form { border-top: 1px solid var(--line); padding: 12px 18px 16px; background: var(--paper); }
+  textarea { width: 100%; resize: none; height: 64px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; color: var(--ink); }
+  textarea:focus { outline: 2px solid #d9b48c; border-color: transparent; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 8px; }
+  label { color: var(--muted); font-size: 12.5px; display: flex; gap: 6px; align-items: center; }
+  .send { background: var(--accent); color: #fff; border: 0; border-radius: 7px; padding: 7px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .send:disabled { opacity: .5; cursor: default; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ask your network</h1>
+  <p>Who do I know who is good at catering? Who could help with a permit?</p>
+</header>
+<div id="log"></div>
+<form id="ask">
+  <textarea id="question" placeholder="Who do I know who is good at..." autofocus></textarea>
+  <div class="row">
+    <label title="Sends the names of people in your CRM to a web search"><input type="checkbox" id="web"> Also search the web</label>
+    <button class="send" id="send">Ask</button>
+  </div>
+</form>
+<script src="chat.js"></script>
+</body>
+</html>
